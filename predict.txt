@@ -1,0 +1,17 @@
+    # Store the record in database
+    conn = sqlite3.connect('database.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            date TEXT,
+            pneumonia_result TEXT,
+            diabetes_result TEXT
+        )
+    ''')
+    cursor.execute('''
+        INSERT INTO history (date, pneumonia_result, diabetes_result)
+        VALUES (?, ?, ?)
+    ''', (datetime.now().strftime('%Y-%m-%d %H:%M:%S'), pneumonia_result, diabetes_result))
+    conn.commit()
+    conn.close()

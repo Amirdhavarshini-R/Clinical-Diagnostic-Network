@@ -1,0 +1,8 @@
+<h2>Pneumonia Detection</h2>
+<form method="POST" enctype="multipart/form-data">
+    Upload X-ray: <input type="file" name="xray"><br>
+    <input type="submit" value="Predict">
+</form>
+{% if result %}
+<p>Result: {{ result }}</p>
+{% endif %}

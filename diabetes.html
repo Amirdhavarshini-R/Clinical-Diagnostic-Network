@@ -1,0 +1,11 @@
+<h2>Diabetes Detection</h2>
+<form method="POST">
+    Glucose: <input type="text" name="glucose"><br>
+    BMI: <input type="text" name="bmi"><br>
+    Age: <input type="text" name="age"><br>
+    <!-- Add more fields as per model -->
+    <input type="submit" value="Predict">
+</form>
+{% if result %}
+<p>Result: {{ result }}</p>
+{% endif %}

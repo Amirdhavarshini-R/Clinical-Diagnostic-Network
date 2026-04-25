@@ -1,0 +1,100 @@
+START PROGRAM
+
+IMPORT required libraries:
+    os, logging, flask, datetime, sqlite3, numpy, pickle, PIL.Image, tensorflow
+
+CONFIGURE TensorFlow warnings suppression
+CONFIGURE Flask app with secret key for sessions
+
+LOAD MODELS:
+    pneumonia_model = load pneumonia_model.h5
+    diabetes_model = load diabetes_model.pkl
+
+DEFINE ROUTES:
+
+1. HOME ROUTE ('/')
+   → Render home page
+
+2. LOGIN ROUTE ('/login')
+   IF request is POST:
+       GET username, password from form
+       CONNECT to database
+       CHECK if user exists with given credentials
+       IF valid user:
+           STORE username in session
+           REDIRECT to diagnose page
+       ELSE:
+           RETURN "Invalid credentials"
+   ELSE:
+       Render login page
+
+3. SIGNUP ROUTE ('/signup')
+   IF request is POST:
+       GET username, password from form
+       CONNECT to database
+       CHECK if username already exists
+       IF exists:
+           RETURN "Username already exists"
+       ELSE:
+           INSERT new user into database
+           REDIRECT to login page
+   ELSE:
+       Render signup page
+
+4. LOGOUT ROUTE ('/logout')
+   REMOVE user from session
+   REDIRECT to home page
+
+5. PREDICTION ROUTE ('/predict')
+   IF user not logged in:
+       REDIRECT to login page
+   IF request is POST:
+       GET patient name (default = Anonymous)
+       GET uploaded X-ray file
+       GET diabetes-related numeric inputs from form
+
+       -- PNEUMONIA PREDICTION --
+       IF X-ray file provided:
+           CONVERT to grayscale, resize to (224,224), normalize
+           PREDICT with pneumonia_model
+           SET pneumonia_result accordingly
+       ELSE:
+           pneumonia_result = "No X-ray uploaded"
+
+       -- DIABETES PREDICTION --
+       CHECK required fields are provided
+       IF missing fields:
+           diabetes_result = "Missing input(s)"
+       ELSE:
+           PREPARE input data as 2D array
+           PREDICT with diabetes_model
+           SET diabetes_result accordingly
+
+       -- SAVE RESULTS TO DATABASE --
+       INSERT patient_name, date, inputs, results, username into predictions table
+
+       RENDER results page with both pneumonia_result and diabetes_result
+
+   ELSE:
+       Render diagnose form page
+
+6. DIAGNOSE ROUTE ('/diagnose')
+   IF user not logged in:
+       REDIRECT to login page
+   ELSE:
+       Render diagnose form page
+
+7. PRECAUTIONS ROUTE ('/precautions')
+   Render precautions page
+
+8. HISTORY ROUTE ('/history')
+   IF user not logged in:
+       REDIRECT to login page
+   ELSE:
+       CONNECT to database
+       FETCH predictions of current user (latest first)
+       Render history page with records
+
+RUN FLASK APP in debug mode
+
+END PROGRAM

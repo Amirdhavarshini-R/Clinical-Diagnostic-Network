@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Precautions</title>
+    <style>
+        body {
+            background-image: url('/static/images/medical_bg.jpg');
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.7);
+            width: 80%;
+            margin: auto;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Precautions for Pneumonia</h2>
+        <ul>
+            <li>Get vaccinated against pneumococcal infections.</li>
+            <li>Avoid smoking and exposure to pollutants.</li>
+            <li>Practice good hygiene (hand washing, masks).</li>
+            <li>Stay away from people with respiratory infections.</li>
+            <li>Get pneumococcal and flu vaccines.</li>
+            <li>Exercise regularly and stay active.</li>
+            <li>Get adequate rest and sleep.</li>
+            <li>Limit alcohol consumption.</li>
+<li>Keep rooms clean and well-ventilated.</li>
+        </ul>
+
+        <h2>Precautions for Diabetes</h2>
+        <ul>
+            <li>Maintain a healthy diet with controlled sugar intake.</li>
+            <li>Exercise regularly to maintain ideal body weight.</li>
+            <li>Check blood sugar levels regularly.</li>
+            <li>Avoid smoking and alcohol.</li>
+<li>Skip fad diets and make healthier choices.</li>
+<li>Take prescribed medications or insulin without missing doses.</li>
+<li>Stay hydrated by drinking enough water.</li>
+<li>Manage stress through relaxation, yoga, or meditation.</li>
+<li>Maintain adequate sleep and rest.</li>
+        </ul>
+<br><br>
+<p style="color:red"><b><a href="{{ url_for('diagnose') }}"> New Diagnosis</a></b>|
+    <b><a href="{{ url_for('history') }}"> View History</a></b> |
+    <b><a href="{{ url_for('home') }}"> Home</a></b>
+</p>
+    </div>
+</body>
+</html>

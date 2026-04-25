@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnose - Clinical Diagnostic Network</title>
+    <style>
+        body {
+            background-image: url('/static/images/medical_bg.jpg');
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 30px;
+        }
+        .form-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+        }
+        input, label {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        input[type="submit"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Enter Diagnostic Details</h1>
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <label>Patient Name:</label>
+            <input type="text" name="patient_name" required>
+
+            <label>Chest X-ray:</label>
+            <input type="file" name="xray" required>
+
+            <label>Pregnancies:</label>
+            <input type="text" name="Pregnancies" required>
+
+            <label>FPG:</label>
+            <input type="number" name="fpg" required>
+            
+            <label for="Glucose">Glucose:</label>
+            <input type="number" id="Glucose" name="Glucose" step="any" required>
+
+            <label>OGTT:</label>
+            <input type="number" name="ogtt" required>
+            
+            <label>Blood Pressure:</label>
+            <input type="text" name="BloodPressure" required>
+
+            <label>Skin Thickness:</label>
+            <input type="text" name="SkinThickness" required>
+
+            <label for="Insulin">Insulin:</label>
+            <input type="number" step="any" name="Insulin" required>
+
+            <label>BMI:</label>
+            <input type="text" name="BMI" required>
+
+            <label>Diabetes Pedigree Function:</label>
+            <input type="text" name="DiabetesPedigreeFunction" required>
+
+            <label>Age:</label>
+            <input type="text" name="Age" required>
+
+            <input type="submit" value="Diagnose">
+        </form>
+    </div>
+</body>
+</html>

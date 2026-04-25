@@ -1,0 +1,44 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Home - AI Enabled Clinical Diagnostic System for the early diagnosis of Pnemonia and Diabetes {% endblock %}
+
+{% block content %}
+    <h1>Welcome to AI Enabled Clinical Diagnostic System for the early diagnosis of Pnemonia and Diabetes</h1>
+    <p>This AI-powered system helps in the early detection of:</p>
+    <ul style="list-style-type: none; padding: 0;">
+        <li><b>Pneumonia</b> – using chest X-ray images</li>
+        <li><b>Diabetes</b> – using clinical health data</li>
+    </ul>
+    <p>Use the navigation above to explore the system's features.</p><br><br>
+    <p style="color: red;"><b><i> Here are some common symptoms for Pneumonia </i></b></p>
+    <p><b>1.Cough: </b>Often produing phlegm(mucus) that may be yellow, green, even bloody.</p>
+     <p><b>2.Fever and chills: </b>Sometimes with sweating.</p>
+     <p><b>3.Chest pain: </b>Sharp or stabbing pain, especially when coughing or breathing deeply</p>
+    <p><b>4.Shortness of breath: </b>Rapid,shallow breathing or difficulty breathing</p>
+    <p><b>5.Fatigue and weakness: </b>Feeling unusally tired.</p>
+    <p><b>6.Rapid heartbeat</b></p><br><br>
+    <p style="color: red;"><b><i> Here are some common symptoms for Diabetes Mellitus </i></b></p>
+    <p><b>1.Frequent urination(polyuria): </b>Passing urine more often, especially at night.</p>
+     <p><b>2.Excessive thirst(polydipsia): </b>Feeling unusually thirsty.<p>
+     <p><b>3.Increased hunger(polyphagia): </b>Even after eating.</p>
+     <p><b>4.Unexplained weight loss: </b>More common in type 2 diabetes</p>
+     <p><b>5.Blurred Vision: </b>Due to changes in fluid levels affecting the lens of the eye.</p>
+     <p><b>6.Dry mouth and itchy skin: </b>Due to dehydration.</p>
+     <p><b>7.Tingling,pain or numbness in hands/feet(nueropathy): </b>More common in type 2 diabetes</p>
+{% endblock %}
+<ul>
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('diagnose') }}">Diagnose</a></li>
+    <li><a href="{{ url_for('precautions') }}">Precautions</a></li>
+    <li><a href="{{ url_for('history') }}">History</a></li>
+    <li><a href="#" onclick="confirmLogout()">Logout</a></li>
+</ul>
+<script>
+function confirmLogout() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "{{ url_for('logout') }}";
+    }
+}
+</script>
+
